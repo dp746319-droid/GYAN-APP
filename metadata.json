@@ -1,0 +1,6 @@
+{
+  "name": "उत्तराखंड अध्ययन",
+  "description": "हिंदी माध्यम के विद्यार्थियों के लिए संपूर्ण प्रतियोगी परीक्षा तैयारी ऐप — नोट्स, PDF, प्रश्न पत्र, क्विज, मॉक टेस्ट, रैंक और चर्चा।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

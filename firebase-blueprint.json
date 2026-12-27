@@ -1,0 +1,383 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "superadmin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "AppBranding": {
+      "title": "AppBranding",
+      "description": "Customizable app branding, theme, and payment flags.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "appNameEn": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 2048 },
+        "iconUrl": { "type": "string", "maxLength": 2048 },
+        "bannerUrl": { "type": "string", "maxLength": 2048 },
+        "themeColor": { "type": "string", "enum": ["green", "emerald", "teal", "blue", "indigo"] },
+        "razorpayEnabled": { "type": "boolean" },
+        "razorpayKeyId": { "type": "string", "maxLength": 120 },
+        "privateMessagingEnabled": { "type": "boolean" },
+        "upiInstructions": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "themeColor", "razorpayEnabled", "privateMessagingEnabled", "updatedAt"]
+    },
+    "PricingPlan": {
+      "title": "PricingPlan",
+      "description": "Membership plan pricing configured by Admin.",
+      "type": "object",
+      "properties": {
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "titleEn": { "type": "string", "maxLength": 100 },
+        "tier": { "type": "string", "enum": ["free", "monthly", "yearly"] },
+        "priceInr": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "descriptionHi": { "type": "string", "maxLength": 400 },
+        "features": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleHi", "tier", "priceInr", "durationDays", "isActive", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic subject managed by Admin.",
+      "type": "object",
+      "properties": {
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "titleEn": { "type": "string", "maxLength": 100 },
+        "descriptionHi": { "type": "string", "maxLength": 300 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "colorKey": { "type": "string", "maxLength": 30 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleHi", "iconKey", "colorKey", "order", "createdAt", "updatedAt"]
+    },
+    "Material": {
+      "title": "Material",
+      "description": "Public metadata for Notes and PDFs (paid body stored separately).",
+      "type": "object",
+      "properties": {
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapter": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["note", "pdf"] },
+        "examTag": { "type": "string", "maxLength": 80 },
+        "previewText": { "type": "string", "maxLength": 600 },
+        "isPremium": { "type": "boolean" },
+        "priceInr": { "type": "number" },
+        "pages": { "type": "number" },
+        "downloads": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleHi", "subjectId", "chapter", "type", "isPremium", "priceInr", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MaterialContent": {
+      "title": "MaterialContent",
+      "description": "Protected full PDF link and study note text gated by free/subscription/purchase.",
+      "type": "object",
+      "properties": {
+        "materialId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pdfUrl": { "type": "string", "maxLength": 2048 },
+        "contentText": { "type": "string", "maxLength": 20000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["materialId", "updatedAt"]
+    },
+    "QuestionPaper": {
+      "title": "QuestionPaper",
+      "description": "Previous year question paper metadata.",
+      "type": "object",
+      "properties": {
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "examName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "year": { "type": "number" },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pages": { "type": "number" },
+        "previewSummary": { "type": "string", "maxLength": 600 },
+        "pdfUrl": { "type": "string", "maxLength": 2048 },
+        "isPremium": { "type": "boolean" },
+        "priceInr": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleHi", "examName", "year", "subjectId", "isPremium", "priceInr", "createdBy", "createdAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Quiz, Mock Test, Test Series, or Daily Practice metadata.",
+      "type": "object",
+      "properties": {
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["quiz", "mock", "series", "daily"] },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examTag": { "type": "string", "maxLength": 80 },
+        "descriptionHi": { "type": "string", "maxLength": 400 },
+        "durationMinutes": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "negativeMarking": { "type": "number" },
+        "questionCount": { "type": "number" },
+        "isPremium": { "type": "boolean" },
+        "priceInr": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleHi", "category", "subjectId", "durationMinutes", "totalMarks", "negativeMarking", "questionCount", "isPremium", "priceInr", "createdBy", "createdAt", "updatedAt"]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "MCQ question inside a quiz subcollection.",
+      "type": "object",
+      "properties": {
+        "textHi": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "explanationHi": { "type": "string", "maxLength": 600 },
+        "order": { "type": "number" }
+      },
+      "required": ["textHi", "options", "correctIndex", "order"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Student attempt result for a quiz or mock test.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "quizId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizTitle": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["quiz", "mock", "series", "daily"] },
+        "score": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "skippedCount": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "timeTakenSec": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "quizId", "quizTitle", "category", "score", "totalMarks", "totalQuestions", "correctCount", "wrongCount", "skippedCount", "accuracy", "timeTakenSec", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII student rank summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 1024 },
+        "targetExam": { "type": "string", "maxLength": 80 },
+        "totalScore": { "type": "number" },
+        "quizzesTaken": { "type": "number" },
+        "avgAccuracy": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "totalScore", "quizzesTaken", "avgAccuracy", "updatedAt"]
+    },
+    "ExamNotification": {
+      "title": "ExamNotification",
+      "description": "Official exam notifications and announcements.",
+      "type": "object",
+      "properties": {
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "bodyHi": { "type": "string", "maxLength": 1500 },
+        "type": { "type": "string", "enum": ["exam", "announcement", "result", "admit"] },
+        "dateText": { "type": "string", "maxLength": 60 },
+        "linkUrl": { "type": "string", "maxLength": 1024 },
+        "isPinned": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleHi", "bodyHi", "type", "isPinned", "createdBy", "createdAt"]
+    },
+    "SyllabusItem": {
+      "title": "SyllabusItem",
+      "description": "Official exam syllabus breakdown.",
+      "type": "object",
+      "properties": {
+        "examName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topics": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examName", "titleHi", "subjectId", "topics", "createdBy", "updatedAt"]
+    },
+    "DiscussionPost": {
+      "title": "DiscussionPost",
+      "description": "Student community discussion post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorPhoto": { "type": "string", "maxLength": 1024 },
+        "subjectId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "titleHi": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "bodyHi": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "likesCount": { "type": "number" },
+        "replyCount": { "type": "number" },
+        "reportCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "reported", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "subjectId", "titleHi", "bodyHi", "likesCount", "replyCount", "reportCount", "status", "createdAt", "updatedAt"]
+    },
+    "DiscussionReply": {
+      "title": "DiscussionReply",
+      "description": "Reply to a discussion post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorPhoto": { "type": "string", "maxLength": 1024 },
+        "bodyHi": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "bodyHi", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted report for inappropriate posts or messages.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["post", "reply", "message"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile (strictly non-PII summary).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 1024 },
+        "targetExam": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII document for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "city": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Verified membership status written strictly by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planNameHi": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["free", "active", "expired"] },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "paymentRef": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "planNameHi", "status", "updatedAt"]
+    },
+    "PurchaseRecord": {
+      "title": "PurchaseRecord",
+      "description": "Order/payment record; students create pending, only Admin verifies.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 80 },
+        "itemType": { "type": "string", "enum": ["pdf", "note", "mock", "series", "plan", "paper"] },
+        "itemId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemTitle": { "type": "string", "maxLength": 160 },
+        "amountInr": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "gateway": { "type": "string", "enum": ["razorpay", "manual_upi", "admin_grant"] },
+        "razorpayOrderId": { "type": "string", "maxLength": 120 },
+        "paymentRef": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "itemType", "itemId", "itemTitle", "amountInr", "status", "gateway", "createdAt", "updatedAt"]
+    },
+    "PrivateMessage": {
+      "title": "PrivateMessage",
+      "description": "Direct message between two participants (e.g., student and admin).",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participants": { "type": "array" },
+        "bodyHi": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "recipientId", "participants", "bodyHi", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User blocked from posting in community discussions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "blockedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "blockedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": "AdminRecord", "description": "Admin role markers" },
+    "/appConfig/{docId}": { "schema": "AppBranding", "description": "Branding and feature settings" },
+    "/pricingPlans/{planId}": { "schema": "PricingPlan", "description": "Membership pricing plans" },
+    "/subjects/{subjectId}": { "schema": "Subject", "description": "Study subjects" },
+    "/materials/{materialId}": { "schema": "Material", "description": "Notes and PDF metadata" },
+    "/materialContents/{materialId}": { "schema": "MaterialContent", "description": "Protected study note text and PDF URLs" },
+    "/questionPapers/{paperId}": { "schema": "QuestionPaper", "description": "Previous year question papers" },
+    "/quizzes/{quizId}": { "schema": "Quiz", "description": "Quizzes, mock tests, test series, daily practice" },
+    "/quizzes/{quizId}/questions/{questionId}": { "schema": "QuizQuestion", "description": "Quiz questions" },
+    "/quizAttempts/{attemptId}": { "schema": "QuizAttempt", "description": "Student quiz attempts" },
+    "/leaderboard/{userId}": { "schema": "LeaderboardEntry", "description": "Public student leaderboard without PII" },
+    "/notifications/{notifId}": { "schema": "ExamNotification", "description": "Exam notifications and announcements" },
+    "/syllabus/{syllabusId}": { "schema": "SyllabusItem", "description": "Exam syllabus items" },
+    "/discussions/{postId}": { "schema": "DiscussionPost", "description": "Community posts" },
+    "/discussions/{postId}/replies/{replyId}": { "schema": "DiscussionReply", "description": "Post replies" },
+    "/reports/{reportId}": { "schema": "ModerationReport", "description": "Abuse/content reports" },
+    "/users/{uid}": { "schema": "UserProfile", "description": "Non-PII user profile" },
+    "/users/{uid}/private/{infoId}": { "schema": "UserPrivateInfo", "description": "Isolated user PII (email, phone, city)" },
+    "/subscriptions/{uid}": { "schema": "Subscription", "description": "Verified membership status" },
+    "/purchases/{purchaseId}": { "schema": "PurchaseRecord", "description": "Payment orders and purchase history" },
+    "/messages/{messageId}": { "schema": "PrivateMessage", "description": "Private messages" },
+    "/blockedUsers/{uid}": { "schema": "BlockedUser", "description": "Users blocked from posting" }
+  }
+}
