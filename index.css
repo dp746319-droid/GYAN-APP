@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Devanagari", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-app-bg: #f3f4f6;
+  --color-app-surface: #ffffff;
+  --color-app-ink: #111827;
+  --color-app-muted: #6b7280;
+  --color-brand: #16a34a;
+  --color-brand-dark: #15803d;
+  --color-brand-soft: #dcfce7;
+}
+
+:root {
+  --brand-primary: #16a34a;
+  --brand-primary-dark: #15803d;
+  --brand-primary-soft: #dcfce7;
+  --brand-primary-text: #166534;
+}
+
+[data-theme="emerald"] {
+  --brand-primary: #059669;
+  --brand-primary-dark: #047857;
+  --brand-primary-soft: #d1fae5;
+  --brand-primary-text: #065f46;
+}
+
+[data-theme="teal"] {
+  --brand-primary: #0d9488;
+  --brand-primary-dark: #0f766e;
+  --brand-primary-soft: #ccfbf1;
+  --brand-primary-text: #115e59;
+}
+
+[data-theme="blue"] {
+  --brand-primary: #2563eb;
+  --brand-primary-dark: #1d4ed8;
+  --brand-primary-soft: #dbeafe;
+  --brand-primary-text: #1e40af;
+}
+
+[data-theme="indigo"] {
+  --brand-primary: #4f46e5;
+  --brand-primary-dark: #4338ca;
+  --brand-primary-soft: #e0e7ff;
+  --brand-primary-text: #3730a3;
+}
+
+body {
+  background-color: #f3f4f6;
+  color: #111827;
+  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.btn-brand {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brand:hover:not(:disabled) {
+  background-color: var(--brand-primary-dark);
+}
+
+.btn-brand:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.text-brand {
+  color: var(--brand-primary);
+}
+
+.bg-brand-soft {
+  background-color: var(--brand-primary-soft);
+}
+
+.text-brand-deep {
+  color: var(--brand-primary-text);
+}
+
+.border-brand {
+  border-color: var(--brand-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
